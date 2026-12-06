@@ -82,11 +82,15 @@ public class AuctionService {
 
     private GetAuctionResponseDto mapToDto(Auction auction) {
         GetAuctionResponseDto dto=new GetAuctionResponseDto();
+        dto.setId(auction.getId());
+        dto.setDescription(auction.getDescription());
         dto.setTitle(auction.getTitle());
         dto.setStatus(auction.getStatus());
         dto.setStartingPrice(auction.getStartingPrice());
         dto.setCurrentPrice(auction.getCurrentPrice());
         dto.setBidCount(auction.getBidCount());
+        dto.setStartTime(auction.getStartTime());
+        dto.setEndTime(auction.getEndTime());
         
         dto.setSeller(
                 auction.getSeller() != null ? auction.getSeller().getName() : null);

@@ -63,6 +63,7 @@ public class WebSecurityConfig {
                 .requestMatchers("/ws/**").permitAll()
                 .requestMatchers("/auction","/auction/{auctionId}").permitAll()
                 .requestMatchers("/bid/{auctionId}/getBidHistory").permitAll()
+                .requestMatchers("/error").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)

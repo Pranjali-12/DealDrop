@@ -66,6 +66,7 @@ public class BidService {
         System.out.println("auction :"+ auction);
 
         BidResponseDto response=new BidResponseDto();
+        response.setBidderName(user.getName());
         response.setAmount(amount);
         response.setAuctionId(auctionId);
         response.setUserId(userId);
