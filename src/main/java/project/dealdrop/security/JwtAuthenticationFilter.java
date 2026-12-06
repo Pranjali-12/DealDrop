@@ -29,7 +29,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            System.out.println("Header missing or invalid");
+            // System.out.println("Header missing or invalid");
             filterChain.doFilter(request, response);
             return;
         }

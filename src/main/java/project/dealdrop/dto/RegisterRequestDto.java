@@ -18,7 +18,7 @@ public class RegisterRequestDto {
     private String name;
 
     @NotBlank(message = "Password is required")
-    @Size(min = 8, max = 64, message = "Password must be between 8 and 64 characters")
+    @Size(min = 4, max = 64, message = "Password must be between 4 and 64 characters")
     private String password;
 
     private UserRole role;
