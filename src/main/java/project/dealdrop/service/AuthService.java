@@ -73,7 +73,7 @@ public class AuthService {
 
         String token = jwtService.generateAccessToken(user);
 
-        return new LoginResponseDto(user.getId(), token);
+        return new LoginResponseDto(user, token);
     }
 
     public ResponseEntity<String> requestForSeller(RequestSellerDto requestSellerDto, User user) {
