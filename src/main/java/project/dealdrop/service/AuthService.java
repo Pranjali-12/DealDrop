@@ -15,6 +15,7 @@ import project.dealdrop.dto.LoginRequestDto;
 import project.dealdrop.dto.LoginResponseDto;
 import project.dealdrop.dto.RegisterRequestDto;
 import project.dealdrop.dto.RequestSellerDto;
+import project.dealdrop.dto.UserResponseDto;
 import project.dealdrop.entity.User;
 import project.dealdrop.repository.UserRepository;
 import project.dealdrop.security.JwtService;
@@ -36,6 +37,13 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
 
     private final JwtService jwtService;
+
+    public UserResponseDto getUserByEmail(String email){
+        User user = userRepository.findByEmail(email).orElseThrow(
+                () -> new ResourceNotFoundException("User not found: " + email));
+
+        return new UserResponseDto(user.getId(), user.getName(), user.getEmail(), user.getRole());
+    }
 
     public AuthResponseDto register(RegisterRequestDto registerRequestDto) {
         if (userRepository.existsByEmail(registerRequestDto.getEmail())) {

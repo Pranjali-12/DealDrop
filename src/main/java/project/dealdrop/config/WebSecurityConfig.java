@@ -31,7 +31,7 @@ public class WebSecurityConfig {
     private final CustomUserDetailsService customUserDetailsService;
 
     @Bean
-    public PasswordEncoder passwordEncoder(){
+    public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
@@ -44,30 +44,37 @@ public class WebSecurityConfig {
     }
 
     @Bean
-    public AuthenticationProvider authenticationProvider(){
-        DaoAuthenticationProvider provider=new DaoAuthenticationProvider();
+    public AuthenticationProvider authenticationProvider() {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
         provider.setUserDetailsService(customUserDetailsService);
         provider.setPasswordEncoder(passwordEncoder());
         return provider;
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity,CorsConfigurationSource corsConfigurationSource) throws Exception{
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity,
+            CorsConfigurationSource corsConfigurationSource) throws Exception {
         httpSecurity
-            .cors(cors -> cors.configurationSource(corsConfigurationSource))
-            .csrf(csrfonfig->csrfonfig.disable())
-            .sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth->auth
-                .requestMatchers("/auth/**").permitAll()
-                .requestMatchers("/test/**").permitAll()
-                .requestMatchers("/ws/**").permitAll()
-                .requestMatchers("/auction","/auction/{auctionId}").permitAll()
-                .requestMatchers("/bid/{auctionId}/getBidHistory").permitAll()
-                .requestMatchers("/error").permitAll()
-                .anyRequest().authenticated()
-            )
-            .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-            .authenticationProvider(authenticationProvider());
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
+                .csrf(csrfonfig -> csrfonfig.disable())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(
+                                "/auth/register",
+                                "/auth/login")
+                        .permitAll()
+
+                        // Profile requires JWT authentication
+                        .requestMatchers("/auth/me").authenticated()
+                        
+                        .requestMatchers("/test/**").permitAll()
+                        .requestMatchers("/ws/**").permitAll()
+                        .requestMatchers("/auction", "/auction/{auctionId}").permitAll()
+                        .requestMatchers("/bid/{auctionId}/getBidHistory").permitAll()
+                        .requestMatchers("/error").permitAll()
+                        .anyRequest().authenticated())
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .authenticationProvider(authenticationProvider());
 
         return httpSecurity.build();
     }
