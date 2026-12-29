@@ -49,6 +49,10 @@ public class BidService {
             throw new RuntimeException("Seller self won't able to placed the bid");
         }
 
+        if(auction.getHighestBidder()==user){
+            throw new RuntimeException("User is already a highest bidder");
+        }
+
         Bid bid=new Bid();
         bid.setAmount(amount);
         bid.setAuction(auction);
