@@ -42,7 +42,7 @@ public class AuthService {
         User user = userRepository.findByEmail(email).orElseThrow(
                 () -> new ResourceNotFoundException("User not found: " + email));
 
-        return new UserResponseDto(user.getId(), user.getName(), user.getEmail(), user.getRole());
+        return new UserResponseDto(user.getId(), user.getName(), user.getEmail(), user.getRole(),user.getSellerRequest());
     }
 
     public AuthResponseDto register(RegisterRequestDto registerRequestDto) {
@@ -93,6 +93,7 @@ public class AuthService {
             throw new DuplicateResourceException("Seller request is already pending");
         }
 
+        user.setSellerType(requestSellerDto.getSellerType());
         user.setSellerCategory(requestSellerDto.getSellerCategory());
         user.setSellerReason(requestSellerDto.getSellerReason());
         user.setSellerRequest(SellerRequest.PENDING);

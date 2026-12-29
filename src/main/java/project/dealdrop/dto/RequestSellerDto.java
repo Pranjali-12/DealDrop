@@ -7,8 +7,10 @@ import lombok.Data;
 @Data
 public class RequestSellerDto {
 
+    @NotBlank(message = "Seller type is required")
+    private String sellerType;
+
     @NotBlank(message = "Seller category is required")
-    @Size(max = 50, message = "Seller category must be at most 50 characters")
     private String sellerCategory;
 
     @NotBlank(message = "Reason is required")
